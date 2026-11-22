@@ -41,6 +41,14 @@ export const projects = [
     image: "flutter-portfolio-app"
   },
   {
+    title: "CV for Ethiopians (Web)",
+    description: "Next.js CV maker web app: write your CV, pick a template and export it as a PDF. CVs are saved only in the user's browser, so no personal data is sent to a server.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PDF Export"],
+    github: "https://github.com/Tadelachewu/CVweb",
+    live: "https://cvweb2.onrender.com",
+    image: "cv-web"
+  },
+  {
     title: "AI CV Generator",
     description: "A Telegram bot that uses AI to generate professional CVs.",
     tech: ["AI", "Python", "Telegram Bot", "PostgreSQL"],

@@ -127,6 +127,13 @@
       "imageUrl": "/images/ai-scientific-calculator.png",
       "imagePath": "/images/ai-calculator-web.png",
       "imageHint": "AI calculator web app"
+    },
+    {
+      "id": "cv-web",
+      "description": "Screenshot of CV for Ethiopians web app",
+      "imageUrl": "https://images.unsplash.com/photo-1659353590852-7c986eb6fd26?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxyZXN1bWUlMjBidWlsZGVyfGVufDB8fHx8MTc1ODc5NzUzNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imagePath": "/images/cv-web.png",
+      "imageHint": "CV maker web app"
     }
   ]
 }
