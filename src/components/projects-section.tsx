@@ -7,7 +7,7 @@ import { PlaceHolderImages, updatePlaceholderImage } from '@/lib/placeholder-ima
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Github, ExternalLink, Globe, Lightbulb, PlusCircle, Pencil, Trash2 } from 'lucide-react';
+import { Github, ExternalLink, Globe, Lightbulb, Lock, PlusCircle, Pencil, Trash2 } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import { AddProjectForm } from '@/components/forms/add-project-form';
@@ -160,6 +160,19 @@ export default function ProjectsSection({ projects, setProjects, initialPage }: 
                   </CardContent>
                   <CardFooter className="flex justify-between items-center border-t pt-4">
                     <div className="flex flex-wrap gap-2">
+                      {proj.private ? (
+                        // Internal systems: say so plainly instead of "Coming Soon".
+                        <>
+                          <Button variant="outline" size="sm" disabled>
+                            <Lock className="mr-2 h-4 w-4" />
+                            Private Repo
+                          </Button>
+                          <Button size="sm" disabled>
+                            <Lock className="mr-2 h-4 w-4" />
+                            Internal App
+                          </Button>
+                        </>
+                      ) : (<>
                       {proj.github && proj.github !== '#' ? (
                         <Button asChild variant="outline" size="sm">
                           <Link href={proj.github} target="_blank">
@@ -186,6 +199,7 @@ export default function ProjectsSection({ projects, setProjects, initialPage }: 
                           Coming Soon
                         </Button>
                       )}
+                      </>)}
                       {proj.web && (
                         <Button asChild variant="secondary" size="sm">
                           <Link href={proj.web} target="_blank">

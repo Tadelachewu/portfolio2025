@@ -101,6 +101,13 @@
       "imageHint": "NIB procurement dashboard"
     },
     {
+      "id": "nib-control360",
+      "description": "Sign-in screen of NIB Control360, the internal control findings management system",
+      "imageUrl": "/images/nib-control360.png",
+      "imagePath": "/images/nib-control360.png",
+      "imageHint": "NIB internal control login"
+    },
+    {
       "id": "rag-chat-bot",
       "description": "Screenshot of RAG Chat Bot",
       "imageUrl": "/images/rag-chat-bot.png",

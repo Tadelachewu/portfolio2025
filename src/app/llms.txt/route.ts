@@ -49,6 +49,7 @@ export function GET() {
       const links = [
         realLink(project.live) && `${project.liveLabel ?? 'Live'}: ${realLink(project.live)}`,
         realLink(project.github) && `Source: ${realLink(project.github)}`,
+        project.private && 'Internal NIB Bank system; the code and the app are private',
       ].filter(Boolean);
       return `- ${project.title}: ${project.description} Tech: ${project.tech.join(', ')}.${links.length ? ` ${links.join(' | ')}` : ''}`;
     }),

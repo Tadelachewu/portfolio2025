@@ -66,7 +66,7 @@ export const FAQS: { question: string; answer: string }[] = [
     answer:
       'Tadele Mesfin built an AI Scientific Calculator for web (Next.js) and mobile (Flutter) in which an AI model calls MCP calculator tools; ' +
       'CV for Ethiopians, a Next.js CV maker that exports PDFs; a RAG chatbot with a Chroma vector database; Telegram bots for CV generation, application letters, ' +
-      'data analysis and security alerts; and a chatbot and procurement system used by NIB Bank.',
+      'data analysis and security alerts; and a chatbot, a procurement system and NIB Control360, an internal control findings management system, used by NIB Bank.',
   },
   {
     question: 'What is Tadele Mesfin’s education?',

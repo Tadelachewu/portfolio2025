@@ -131,6 +131,16 @@ export const projects = [
     image: "nib-procure"
   },
   {
+    title: "NIB Control360 – Internal Control Management System",
+    description: "Internal control findings management system for NIB Bank: internal control findings are recorded, tracked and followed up in one place, with role-based sign-in for users such as branch controllers.",
+    tech: ["Internal Control", "Enterprise", "Web", "Role-Based Access"],
+    github: "#",
+    live: "#",
+    // Internal bank system: the code and the app are not public.
+    private: true,
+    image: "nib-control360"
+  },
+  {
     title: "Employee Management System",
     description: "Full-stack app with React frontend and Express + SQL Server backend, enabling comprehensive employee data management.",
     tech: ["React", "Express", "SQL Server"],
