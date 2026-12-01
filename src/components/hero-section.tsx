@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Download } from "lucide-react";
 import { PlaceHolderImages, type ImagePlaceholder } from "@/lib/placeholder-images";
 import { NAME_AMHARIC } from "@/lib/site";
+import ResumeDownload from "@/components/resume-download";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/tadele-mesfin-belay";
 
@@ -59,12 +60,10 @@ export default function HeroSection() {
             <Button size="lg" variant="outline" className="w-full sm:w-auto border-foreground/70" asChild>
               <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">LinkedIn</a>
             </Button>
-            <Button size="lg" variant="ghost" className="w-full sm:w-auto text-muted-foreground" asChild>
-              <a href="/cv/Tadele_Mesfin_CV.pdf" download="Tadele_Mesfin_CV.pdf">
-                <Download className="mr-2 h-4 w-4" />
-                Resume
-              </a>
-            </Button>
+            <ResumeDownload size="lg" variant="ghost" className="w-full sm:w-auto text-muted-foreground">
+              <Download className="mr-2 h-4 w-4" />
+              Resume
+            </ResumeDownload>
           </div>
         </div>
 

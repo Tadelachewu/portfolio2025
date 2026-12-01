@@ -14,6 +14,7 @@ import { ThemeToggle } from './theme-toggle';
 import { useAuth } from '@/hooks/use-auth';
 import { usePathname } from 'next/navigation';
 import Wave from './wave';
+import ResumeDownload from './resume-download';
 
 const navLinks: { section: Section; label: string; icon: React.ElementType }[] = [
   { section: 'about', label: 'About', icon: UserCircle2 },
@@ -182,12 +183,10 @@ export default function Header() {
             </Button>
           </nav>
           <ThemeToggle className="text-primary-foreground hover:bg-white/45 hover:text-primary-foreground" />
-          <Button asChild size="sm" variant="outline" className="border-black/25 bg-transparent text-primary-foreground hover:bg-white/45 hover:text-primary-foreground">
-            <a href="/cv/Tadele_Mesfin_CV.pdf" download="Tadele_Mesfin_CV.pdf" className="flex items-center gap-2" aria-label="Download resume">
-              <Download className="h-4 w-4" />
-              <span className="hidden sm:inline">Resume</span>
-            </a>
-          </Button>
+          <ResumeDownload size="sm" variant="outline" className="gap-2 border-black/25 bg-transparent text-primary-foreground hover:bg-white/45 hover:text-primary-foreground" aria-label="Download resume">
+            <Download className="h-4 w-4" />
+            <span className="hidden sm:inline">Resume</span>
+          </ResumeDownload>
 
           {isAdmin && (
             <Button size="sm" variant="outline" className="border-black/25 bg-transparent text-primary-foreground hover:bg-white/45 hover:text-primary-foreground" onClick={handleResumeUpload}>
