@@ -1,6 +1,6 @@
 import { experience, education, posts, projects } from '@/app/portfolio-data';
 import { FAQS, PROFILE_SUMMARY, QUICK_FACTS } from '@/lib/profile';
-import { SITE_URL, SOCIAL_LINKS } from '@/lib/site';
+import { NAME_AMHARIC, SITE_URL, SOCIAL_LINKS } from '@/lib/site';
 
 // /llms.txt: a plain-text guide to this site for AI assistants (format from llmstxt.org).
 // Built from the same data as the pages, so it stays current when projects or posts change.
@@ -14,7 +14,7 @@ export function GET() {
   const realLink = (url?: string) => (url && url !== '#' ? url : undefined);
 
   const lines = [
-    '# Tadele Mesfin',
+    `# Tadele Mesfin (${NAME_AMHARIC})`,
     '',
     `> ${PROFILE_SUMMARY}`,
     '',

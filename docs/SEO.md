@@ -115,6 +115,7 @@ Keywords are placed in page titles, headings, descriptions and body text. The `k
 | Group | Keywords |
 |---|---|
 | Name (primary) | Tadele Mesfin, Tadele Mesfin Belay |
+| Name in Amharic | ታደለ መስፍን በላይ, ታደለ መስፍን (`NAME_AMHARIC` and `NAME_AMHARIC_SHORT` in `src/lib/site.ts`; shown on the home page, About Quick facts and FAQ, and in metadata, `Person` data and `/llms.txt`) |
 | Role | Software Engineer, Full-Stack Developer, AI Software Engineer |
 | Location | Ethiopia, Mertule Mariam (Mertule Maryam), Sar Midir, East Gojjam, Amhara |
 | Technologies | Next.js, React, Flutter, Node.js, NestJS, Python, FastAPI, SQL Server, PostgreSQL, Docker, TypeScript, AI, MCP, RAG, Telegram Bot |

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Download } from "lucide-react";
 import { PlaceHolderImages, type ImagePlaceholder } from "@/lib/placeholder-images";
+import { NAME_AMHARIC } from "@/lib/site";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/tadele-mesfin-belay";
 
@@ -41,6 +42,10 @@ export default function HeroSection() {
           <h1 className="font-display text-4xl font-bold leading-[1.1] sm:text-5xl xl:text-6xl">
             Hello, my name is <span className="text-primary-ink">Tadele Mesfin</span>
           </h1>
+          {/* Name in Amharic, so searches written in Amharic match the home page too. */}
+          <p lang="am" className="mt-3 text-lg font-semibold text-muted-foreground sm:text-xl">
+            {NAME_AMHARIC}
+          </p>
           <p className="mx-auto mt-6 max-w-xl text-base text-muted-foreground sm:text-lg lg:mx-0">
             I build full-stack web apps, Flutter mobile apps and AI-powered tools that are efficient, scalable and secure.
           </p>

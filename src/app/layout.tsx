@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from '@/components/theme-provider';
 import DynamicFavicon from '@/components/dynamic-favicon';
 import { AuthProvider } from '@/hooks/use-auth';
-import { HOMETOWN, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, SOCIAL_LINKS } from '@/lib/site';
+import { HOMETOWN, NAME_AMHARIC, NAME_AMHARIC_SHORT, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, SOCIAL_LINKS } from '@/lib/site';
 import { PERSON_ID, PERSON_IMAGE } from '@/lib/profile';
 import type { Metadata } from 'next';
 
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'Tadele Mesfin Belay', url: SITE_URL }],
   creator: 'Tadele Mesfin Belay',
   keywords: [
-    'Tadele Mesfin', 'Tadele Mesfin Belay', 'Software Engineer', 'Full-Stack Developer', 'Ethiopia',
+    'Tadele Mesfin', 'Tadele Mesfin Belay', NAME_AMHARIC, NAME_AMHARIC_SHORT, 'Software Engineer', 'Full-Stack Developer', 'Ethiopia',
     'Mertule Mariam', 'Mertule Maryam', 'Sar Midir', 'East Gojjam', 'Amhara',
     'Software Engineer from Mertule Mariam', 'Software Engineer from Sar Midir',
     'Next.js', 'Flutter', 'AI', 'MCP', 'Telegram Bot', 'NIB Bank', 'Portfolio',
@@ -48,7 +48,7 @@ const personJsonLd = {
   '@type': 'Person',
   '@id': PERSON_ID,
   name: 'Tadele Mesfin Belay',
-  alternateName: 'Tadele Mesfin',
+  alternateName: ['Tadele Mesfin', NAME_AMHARIC, NAME_AMHARIC_SHORT],
   jobTitle: 'Software Engineer',
   url: SITE_URL,
   image: new URL(PERSON_IMAGE, SITE_URL).toString(),

@@ -12,7 +12,7 @@ export default function AboutProfile() {
           {QUICK_FACTS.map((fact) => (
             <div key={fact.label} className="grid grid-cols-1 gap-1 px-5 py-3.5 sm:grid-cols-[8rem_1fr] sm:gap-4">
               <dt className="text-sm font-medium text-muted-foreground">{fact.label}</dt>
-              <dd className="text-sm leading-relaxed text-foreground break-words">{fact.value}</dd>
+              <dd lang={fact.lang} className="text-sm leading-relaxed text-foreground break-words">{fact.value}</dd>
             </div>
           ))}
         </dl>

@@ -3,10 +3,14 @@ export const SITE_URL = 'https://tadele-mesfin2025.vercel.app';
 
 export const SITE_NAME = 'Tadele Mesfin';
 
+// Full name in Amharic (Ge'ez script), so searches written in Amharic find the site too.
+export const NAME_AMHARIC = 'ታደለ መስፍን በላይ';
+export const NAME_AMHARIC_SHORT = 'ታደለ መስፍን';
+
 export const SITE_TITLE = 'Tadele Mesfin | Full-Stack & AI Software Engineer';
 
 export const SITE_DESCRIPTION =
-  'Tadele Mesfin Belay is a software engineer at NIB Bank building Next.js web apps, Flutter mobile apps and AI tools with MCP. Projects, experience and articles.';
+  'Tadele Mesfin Belay (ታደለ መስፍን በላይ) is a software engineer at NIB Bank building Next.js web apps, Flutter mobile apps and AI tools with MCP. Projects, experience and articles.';
 
 // Hometown, used in structured data and keywords.
 export const HOMETOWN = {
