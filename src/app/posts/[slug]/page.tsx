@@ -1,6 +1,8 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { posts } from '@/app/portfolio-data';
+import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Calendar, ExternalLink } from 'lucide-react';
@@ -10,6 +12,39 @@ export function generateStaticParams() {
   return posts.map((post) => ({
     slug: post.slug,
   }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = posts.find((p) => p.slug === slug);
+
+  if (!post) {
+    return {};
+  }
+
+  const url = `/posts/${post.slug}`;
+  return {
+    title: post.title,
+    description: post.description,
+    keywords: post.tags,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'article',
+      url,
+      title: post.title,
+      description: post.description,
+      publishedTime: post.date,
+      authors: [SITE_NAME],
+      tags: post.tags,
+      images: post.imageUrl ? [{ url: post.imageUrl, alt: post.title }] : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description: post.description,
+      images: post.imageUrl ? [post.imageUrl] : undefined,
+    },
+  };
 }
 
 // Returns to the News & Ideas section of the single-page home (see the hash routing in app/page.tsx).
@@ -23,8 +58,27 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     notFound();
   }
 
+  // Lets search engines show the post as an article (headline, date, author, image).
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    keywords: post.tags.join(', '),
+    image: post.imageUrl ? new URL(post.imageUrl, SITE_URL).toString() : undefined,
+    url: `${SITE_URL}/posts/${post.slug}`,
+    mainEntityOfPage: `${SITE_URL}/posts/${post.slug}`,
+    author: { '@type': 'Person', name: 'Tadele Mesfin Belay', url: SITE_URL },
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       {/* Same brand bar as the main site header, pinned so "Back" is always one tap away. */}
       <div className="sticky top-0 z-50 bg-primary text-primary-foreground shadow-sm">
         <div className="container flex h-14 items-center justify-between gap-4">

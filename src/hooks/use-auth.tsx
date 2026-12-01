@@ -12,8 +12,9 @@ type AuthContextType = {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  // Starts as a visitor so the server can render the full page for search engines;
+  // admins get their edit controls once localStorage is read after hydration.
   const [isAdmin, setIsAdminState] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     try {
@@ -28,7 +29,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     } catch (error) {
         console.warn('Could not read admin status from localStorage', error);
     }
-    setIsLoading(false);
   }, []);
 
   const setIsAdmin = (isAdmin: boolean) => {
@@ -41,10 +41,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
   
-  if (isLoading) {
-    return null; 
-  }
-
   return (
     <AuthContext.Provider value={{ isAdmin, setIsAdmin }}>
       {children}

@@ -1,100 +1,79 @@
 
-'use client';
-
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from '@/components/theme-provider';
+import DynamicFavicon from '@/components/dynamic-favicon';
 import { AuthProvider } from '@/hooks/use-auth';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { useState, useEffect } from 'react';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, SOCIAL_LINKS } from '@/lib/site';
 import type { Metadata } from 'next';
 
-const generateMetadata = (profilePicUrl: string): Metadata => ({
-  title: 'Tadele Mesfin | Software Developer',
-  description: 'Portfolio of Tadele Mesfin Belay, a full-stack and AI-powered solutions developer.',
-  icons: {
-    icon: [
-      { url: profilePicUrl, sizes: 'any' },
-      { url: profilePicUrl, type: 'image/svg+xml' }
-    ],
-    shortcut: [profilePicUrl],
-    apple: [
-      { url: profilePicUrl },
-    ],
-  },
-});
+const profilePicUrl = PlaceHolderImages.find(p => p.id === 'profile-picture')?.imageUrl || '/favicon.ico';
 
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: 'Tadele Mesfin Belay', url: SITE_URL }],
+  creator: 'Tadele Mesfin Belay',
+  keywords: [
+    'Tadele Mesfin', 'Tadele Mesfin Belay', 'Software Engineer', 'Full-Stack Developer', 'Ethiopia',
+    'Next.js', 'Flutter', 'AI', 'MCP', 'Telegram Bot', 'NIB Bank', 'Portfolio',
+  ],
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  icons: {
+    icon: [{ url: profilePicUrl, sizes: 'any' }],
+    shortcut: [profilePicUrl],
+    apple: [{ url: profilePicUrl }],
+  },
+};
+
+// Tells search engines who this site is about, so they can link it to the social profiles below.
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Tadele Mesfin Belay',
+  alternateName: 'Tadele Mesfin',
+  jobTitle: 'Software Engineer',
+  url: SITE_URL,
+  image: new URL(profilePicUrl, SITE_URL).toString(),
+  description: SITE_DESCRIPTION,
+  worksFor: { '@type': 'Organization', name: 'NIB International Bank' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Bahir Dar University' },
+  knowsAbout: ['Full-Stack Development', 'Next.js', 'Flutter', 'Artificial Intelligence', 'Model Context Protocol', 'Cybersecurity'],
+  sameAs: SOCIAL_LINKS,
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [profilePicUrl, setProfilePicUrl] = useState(PlaceHolderImages.find(p => p.id === 'profile-picture')?.imageUrl || '/favicon.ico');
-
-  useEffect(() => {
-    const handleStorageChange = () => {
-      const images = JSON.parse(localStorage.getItem('placeholderImages') || JSON.stringify(PlaceHolderImages));
-      const newProfilePic = images.find((p: any) => p.id === 'profile-picture');
-      if (newProfilePic) {
-        // Check if uploaded image exists; if not, fall back to originalImageUrl or default
-        const tryUrl = newProfilePic.imageUrl;
-        const original = newProfilePic.originalImageUrl || null;
-        (async () => {
-          try {
-            const res = await fetch(tryUrl, { method: 'HEAD' });
-            if (res.ok) {
-              setProfilePicUrl(tryUrl);
-              return;
-            }
-          } catch (e) {
-            // ignore
-          }
-          const ok = await new Promise<boolean>((resolve) => {
-            const img = new window.Image();
-            img.onload = () => resolve(true);
-            img.onerror = () => resolve(false);
-            img.src = tryUrl;
-          });
-          if (ok) setProfilePicUrl(tryUrl);
-          else if (original) setProfilePicUrl(original);
-          else setProfilePicUrl('/favicon.ico');
-        })();
-      }
-    };
-
-    // Listen for custom event from about-section
-    window.addEventListener('storage', handleStorageChange);
-
-    // Initial load from localStorage
-    handleStorageChange();
-
-    return () => {
-      window.removeEventListener('storage', handleStorageChange);
-    };
-  }, []);
-
-  const metadata = generateMetadata(profilePicUrl);
-
-  // In a client component, we can't export metadata directly.
-  // We need to update the document head dynamically.
-  useEffect(() => {
-    if (metadata.title) {
-      document.title = metadata.title.toString();
-    }
-    // Update favicons
-    document.querySelector("link[rel='icon']")?.setAttribute('href', profilePicUrl);
-    document.querySelector("link[rel='shortcut icon']")?.setAttribute('href', profilePicUrl);
-    document.querySelector("link[rel='apple-touch-icon']")?.setAttribute('href', profilePicUrl);
-
-  }, [metadata, profilePicUrl]);
-
-
   return (
     <html lang="en" className="!scroll-smooth" suppressHydrationWarning>
-      <head>
-      </head>
       <body className="font-body antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <DynamicFavicon />
         <AuthProvider>
           <ThemeProvider
             attribute="class"
