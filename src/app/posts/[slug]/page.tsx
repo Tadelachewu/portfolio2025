@@ -47,8 +47,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-// Returns to the News & Ideas section of the single-page home (see the hash routing in app/page.tsx).
-const BACK_HREF = '/#posts';
+// Returns to the News & Ideas page.
+const BACK_HREF = '/posts';
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

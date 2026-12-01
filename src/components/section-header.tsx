@@ -20,7 +20,8 @@ export default function SectionHeader({ eyebrow, title, description, icon: Icon,
           {Icon && <Icon className="h-4 w-4" aria-hidden="true" />}
           {eyebrow}
         </p>
-        <h2 className="text-3xl font-bold leading-tight sm:text-4xl">{title}</h2>
+        {/* Each section is its own page, so its title is the page's main heading. */}
+        <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{title}</h1>
         {description && (
           <p className="mt-4 text-base text-muted-foreground sm:text-lg">{description}</p>
         )}

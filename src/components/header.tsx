@@ -9,10 +9,10 @@ import { Menu, X, UserCircle2, Wrench, Lightbulb, Briefcase, GraduationCap, Rss,
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
-import type { Section } from '@/app/page';
+import { type Section, sectionFromPathname, sectionHref } from '@/lib/sections';
 import { ThemeToggle } from './theme-toggle';
 import { useAuth } from '@/hooks/use-auth';
-import { useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import Wave from './wave';
 
 const navLinks: { section: Section; label: string; icon: React.ElementType }[] = [
@@ -24,16 +24,11 @@ const navLinks: { section: Section; label: string; icon: React.ElementType }[] =
   { section: 'posts', label: 'Posts', icon: Rss },
 ];
 
-interface HeaderProps {
-  activeSection: Section;
-  setActiveSection: (section: Section) => void;
-}
-
-export default function Header({ activeSection, setActiveSection }: HeaderProps) {
+export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const { isAdmin, setIsAdmin } = useAuth();
-  const router = useRouter();
+  const activeSection = sectionFromPathname(usePathname());
 
   const [images, setImages] = useState(PlaceHolderImages);
   const profilePic = images.find(p => p.id === 'profile-picture');
@@ -95,9 +90,8 @@ export default function Header({ activeSection, setActiveSection }: HeaderProps)
     check(profilePic);
   }, [profilePic]);
 
-  const handleLinkClick = (section: Section) => {
-    // SPA behavior: switch section client-side without scrolling or pushing a new URL
-    setActiveSection(section);
+  // Sections are real pages; links navigate, and the mobile menu closes behind them.
+  const handleLinkClick = () => {
     setIsSheetOpen(false);
   };
 
@@ -139,7 +133,7 @@ export default function Header({ activeSection, setActiveSection }: HeaderProps)
     <header className="sticky top-0 z-50 w-full">
       <div className={cn("bg-primary text-primary-foreground transition-shadow duration-300", isScrolled ? "shadow-md" : "")}>
       <div className="container flex items-center justify-between h-16">
-        <Link href="/" onClick={() => setActiveSection('home')} className="flex items-center gap-3 font-headline text-base font-bold tracking-tight text-primary-foreground md:self-start md:pt-2">
+        <Link href="/" className="flex items-center gap-3 font-headline text-base font-bold tracking-tight text-primary-foreground md:self-start md:pt-2">
           {profilePic && (
             <div className="relative z-10 h-14 w-14 flex-shrink-0 overflow-hidden rounded-full bg-white ring-[3px] ring-white shadow-lg md:h-20 md:w-20 md:ring-4">
               <Image
@@ -160,9 +154,10 @@ export default function Header({ activeSection, setActiveSection }: HeaderProps)
         <div className="flex items-center gap-1 sm:gap-2">
           <nav className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
-              <button
+              <Link
                 key={link.section}
-                onClick={() => handleLinkClick(link.section)}
+                href={sectionHref(link.section)}
+                aria-current={activeSection === link.section ? 'page' : undefined}
                 className={cn(
                   "text-sm font-medium transition-all duration-200 px-3 py-2 rounded-full flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/60",
                   activeSection === link.section
@@ -172,18 +167,17 @@ export default function Header({ activeSection, setActiveSection }: HeaderProps)
               >
                 <link.icon className="h-4 w-4 lg:inline hidden" />
                 <span>{link.label}</span>
-              </button>
+              </Link>
             ))}
             <Button
               asChild
               size="sm"
               className={cn('ml-1 bg-neutral-900 text-white hover:bg-neutral-800', activeSection === 'contact' && 'ring-2 ring-neutral-900/30 ring-offset-2 ring-offset-primary')}
-              onClick={() => handleLinkClick('contact')}
             >
-              <button>
+              <Link href={sectionHref('contact')} aria-current={activeSection === 'contact' ? 'page' : undefined}>
                 <MessageCircle className="mr-2 h-4 w-4" />
                 Contact Me
-              </button>
+              </Link>
             </Button>
           </nav>
           <ThemeToggle className="text-primary-foreground hover:bg-white/45 hover:text-primary-foreground" />
@@ -218,7 +212,7 @@ export default function Header({ activeSection, setActiveSection }: HeaderProps)
                 <SheetTitle className="sr-only">Menu</SheetTitle>
                 <SheetDescription className="sr-only">Main navigation menu</SheetDescription>
                 <div className="flex justify-between items-center">
-                  <Link href="/" onClick={() => handleLinkClick('home')} className="flex items-center gap-2 text-xl font-bold text-primary-ink">
+                  <Link href="/" onClick={handleLinkClick} className="flex items-center gap-2 text-xl font-bold text-primary-ink">
                     {profilePic && (
                       <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-primary shadow-md">
                         <Image
@@ -244,9 +238,11 @@ export default function Header({ activeSection, setActiveSection }: HeaderProps)
               <div className="flex flex-col h-full">
                 <nav className="flex flex-col items-start gap-2 p-4">
                   {navLinks.map((link) => (
-                    <button
+                    <Link
                       key={link.section}
-                      onClick={() => handleLinkClick(link.section)}
+                      href={sectionHref(link.section)}
+                      onClick={handleLinkClick}
+                      aria-current={activeSection === link.section ? 'page' : undefined}
                       className={cn(
                         "text-base font-medium w-full px-3 py-2.5 rounded-lg flex items-center gap-3 transition-colors",
                         activeSection === link.section ? 'bg-primary text-primary-foreground font-semibold shadow-sm' : 'text-foreground/80 hover:bg-primary/15 hover:text-foreground'
@@ -254,11 +250,13 @@ export default function Header({ activeSection, setActiveSection }: HeaderProps)
                     >
                       <link.icon className="h-5 w-5" />
                       <span>{link.label}</span>
-                    </button>
+                    </Link>
                   ))}
-                  <Button className="w-full mt-4 bg-neutral-900 text-white hover:bg-neutral-800" size="lg" onClick={() => handleLinkClick('contact')}>
-                    <MessageCircle className="mr-2 h-5 w-5" />
-                    Contact Me
+                  <Button asChild className="w-full mt-4 bg-neutral-900 text-white hover:bg-neutral-800" size="lg">
+                    <Link href={sectionHref('contact')} onClick={handleLinkClick}>
+                      <MessageCircle className="mr-2 h-5 w-5" />
+                      Contact Me
+                    </Link>
                   </Button>
                 </nav>
               </div>

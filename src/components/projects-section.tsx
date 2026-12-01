@@ -97,30 +97,12 @@ export default function ProjectsSection({ projects, setProjects }: ProjectsSecti
             function ProjectCard({ proj, projImage }: { proj: typeof projects[0]; projImage?: typeof images[0] }) {
               const localPath = projImage?.imagePath ?? (projImage ? `/images/${projImage.id}.png` : undefined);
               const fallback = projImage?.imageUrl;
-              const [src, setSrc] = useState<string | undefined>(undefined);
+              // Start with the local screenshot so the image is in the server HTML; onError below
+              // switches to the remote fallback if that file is missing.
+              const [src, setSrc] = useState<string | undefined>(localPath ?? fallback);
 
               useEffect(() => {
-                let mounted = true;
-                async function checkAndSet() {
-                  if (localPath) {
-                    try {
-                      const res = await fetch(localPath, { method: 'HEAD' });
-                      if (res.ok) {
-                        const ct = res.headers.get('content-type') || '';
-                        if (ct.startsWith('image')) {
-                          if (mounted) setSrc(localPath);
-                          return;
-                        }
-                      }
-                    } catch (e) {
-                      // ignore and fallback
-                    }
-                  }
-                  if (fallback && mounted) setSrc(fallback);
-                }
-
-                checkAndSet();
-                return () => { mounted = false; };
+                setSrc(localPath ?? fallback);
               }, [localPath, fallback]);
 
               return (
@@ -133,12 +115,15 @@ export default function ProjectsSection({ projects, setProjects }: ProjectsSecti
                           alt={proj.title}
                           width={600}
                           height={400}
+                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                           data-ai-hint={projImage?.imageHint}
                           onError={() => {
                             if (fallback && src !== fallback) setSrc(fallback);
                           }}
-                          unoptimized
+                          // Local screenshots are resized and served as WebP by Next.js; admin-set URLs
+                          // can be on any host, so those load as-is.
+                          unoptimized={!src.startsWith('/')}
                           key={src}
                         />
                         {isAdmin && projImage && (

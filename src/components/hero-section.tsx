@@ -2,18 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Download } from "lucide-react";
-import type { Section } from "@/app/page";
 import { PlaceHolderImages, type ImagePlaceholder } from "@/lib/placeholder-images";
-
-interface HeroSectionProps {
-  setActiveSection: (section: Section) => void;
-}
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/tadele-mesfin-belay";
 
-export default function HeroSection({ setActiveSection }: HeroSectionProps) {
+export default function HeroSection() {
   const [profilePic, setProfilePic] = useState<ImagePlaceholder | undefined>(
     PlaceHolderImages.find(p => p.id === 'profile-picture')
   );
@@ -49,9 +45,11 @@ export default function HeroSection({ setActiveSection }: HeroSectionProps) {
             I build full-stack web apps, Flutter mobile apps and AI-powered tools that are efficient, scalable and secure.
           </p>
           <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-            <Button size="lg" className="w-full sm:w-auto" onClick={() => setActiveSection('projects')}>
-              View Projects
-              <ArrowRight className="ml-2 h-4 w-4" />
+            <Button size="lg" className="w-full sm:w-auto" asChild>
+              <Link href="/projects">
+                View Projects
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
             </Button>
             <Button size="lg" variant="outline" className="w-full sm:w-auto border-foreground/70" asChild>
               <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">LinkedIn</a>
