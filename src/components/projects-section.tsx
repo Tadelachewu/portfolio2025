@@ -20,20 +20,23 @@ import { usePagination } from '@/hooks/use-pagination';
 import PaginationControls from '@/components/pagination-controls';
 import SectionHeader from '@/components/section-header';
 
-const PROJECTS_PER_PAGE = 6;
+import { PROJECTS_PER_PAGE } from '@/lib/page-param';
 
 type ProjectsSectionProps = {
   projects: typeof projects;
   setProjects: React.Dispatch<React.SetStateAction<typeof projects>>;
+  initialPage?: number;
 };
 
-export default function ProjectsSection({ projects, setProjects }: ProjectsSectionProps) {
+const projectsPageHref = (page: number) => (page === 1 ? '/projects' : `/projects?page=${page}`);
+
+export default function ProjectsSection({ projects, setProjects, initialPage }: ProjectsSectionProps) {
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [editImageState, setEditImageState] = useState<{ dialogOpen: boolean; imageId?: string; currentImageUrl?: string }>({ dialogOpen: false });
   const [editProjectState, setEditProjectState] = useState<{ dialogOpen: boolean; project?: typeof projects[0] }>({ dialogOpen: false });
 
   const { isAdmin } = useAuth();
-  const pagination = usePagination(projects, { pageSize: PROJECTS_PER_PAGE, jumpOnAdd: 'last' });
+  const pagination = usePagination(projects, { pageSize: PROJECTS_PER_PAGE, jumpOnAdd: 'last', initialPage });
 
   const [images, setImages] = useState(PlaceHolderImages);
 
@@ -241,6 +244,7 @@ export default function ProjectsSection({ projects, setProjects }: ProjectsSecti
           total={pagination.total}
           itemLabel="projects"
           onPageChange={pagination.setPage}
+          hrefForPage={projectsPageHref}
           scrollTargetId="projects"
         />
          <Dialog

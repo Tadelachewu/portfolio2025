@@ -29,11 +29,11 @@ export function SkillsPage() {
   );
 }
 
-export function ProjectsPage() {
+export function ProjectsPage({ initialPage }: { initialPage?: number }) {
   const [projects, setProjects] = usePortfolio().projects;
   return (
     <div className="w-full">
-      <ProjectsSection projects={projects} setProjects={setProjects} />
+      <ProjectsSection projects={projects} setProjects={setProjects} initialPage={initialPage} />
     </div>
   );
 }
@@ -56,11 +56,11 @@ export function EducationPage() {
   );
 }
 
-export function PostsPage() {
+export function PostsPage({ initialPage }: { initialPage?: number }) {
   const [posts, setPosts] = usePortfolio().posts;
   return (
     <div className="w-full">
-      <PostSection posts={posts} setPosts={setPosts} />
+      <PostSection posts={posts} setPosts={setPosts} initialPage={initialPage} />
     </div>
   );
 }

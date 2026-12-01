@@ -18,18 +18,21 @@ import SectionHeader from '@/components/section-header';
 import { usePagination } from '@/hooks/use-pagination';
 import PaginationControls from '@/components/pagination-controls';
 
-const POSTS_PER_PAGE = 6;
+import { POSTS_PER_PAGE } from '@/lib/page-param';
 
 type PostSectionProps = {
   posts: Post[];
   setPosts: React.Dispatch<React.SetStateAction<Post[]>>;
+  initialPage?: number;
 };
 
-export default function PostSection({ posts, setPosts }: PostSectionProps) {
+const postsPageHref = (page: number) => (page === 1 ? '/posts' : `/posts?page=${page}`);
+
+export default function PostSection({ posts, setPosts, initialPage }: PostSectionProps) {
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [editState, setEditState] = useState<{ dialogOpen: boolean; post?: Post }>({ dialogOpen: false });
   const { isAdmin } = useAuth();
-  const pagination = usePagination(posts, { pageSize: POSTS_PER_PAGE, jumpOnAdd: 'first' });
+  const pagination = usePagination(posts, { pageSize: POSTS_PER_PAGE, jumpOnAdd: 'first', initialPage });
 
   const handleDeletePost = (slugToDelete: string) => {
     setPosts(prevPosts => prevPosts.filter(p => p.slug !== slugToDelete));
@@ -141,6 +144,7 @@ export default function PostSection({ posts, setPosts }: PostSectionProps) {
           total={pagination.total}
           itemLabel="posts"
           onPageChange={pagination.setPage}
+          hrefForPage={postsPageHref}
           scrollTargetId="posts"
         />
 

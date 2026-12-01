@@ -6,10 +6,12 @@ type UsePaginationOptions = {
   pageSize: number;
   // Which page to show when an item is added: new projects are appended, new posts are prepended.
   jumpOnAdd?: 'first' | 'last';
+  // Page requested in the URL (?page=2), so the server renders the same page a crawler asked for.
+  initialPage?: number;
 };
 
-export function usePagination<T>(items: T[], { pageSize, jumpOnAdd }: UsePaginationOptions) {
-  const [page, setPage] = useState(1);
+export function usePagination<T>(items: T[], { pageSize, jumpOnAdd, initialPage = 1 }: UsePaginationOptions) {
+  const [page, setPage] = useState(initialPage);
   const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
   const prevLength = useRef(items.length);
 
