@@ -1,6 +1,7 @@
 import { experience, education, posts, projects } from '@/app/portfolio-data';
 import { FAQS, PROFILE_SUMMARY, QUICK_FACTS } from '@/lib/profile';
 import { NAME_AMHARIC, SITE_URL, SOCIAL_LINKS } from '@/lib/site';
+import { FAVORITES, PEOPLE, TECH_ASPIRATIONS } from '@/lib/universe';
 
 // /llms.txt: a plain-text guide to this site for AI assistants (format from llmstxt.org).
 // Built from the same data as the pages, so it stays current when projects or posts change.
@@ -31,6 +32,7 @@ export function GET() {
     `- [Experience](${SITE_URL}/experience): Work history`,
     `- [Education](${SITE_URL}/education): Degree and training`,
     `- [News & Ideas](${SITE_URL}/posts): Articles`,
+    `- [My Personal Universe](${SITE_URL}/universe): Favorites and aspirations (people and technology that inspire Tadele)`,
     `- [Contact](${SITE_URL}/contact): Email, phone, social links and contact form`,
     '',
     '## Experience',
@@ -54,6 +56,17 @@ export function GET() {
     '## Articles',
     '',
     ...posts.map((post) => `- [${post.title}](${absolute(`/posts/${post.slug}`)}) (${post.date}): ${post.description}`),
+    '',
+    '## My Personal Universe',
+    '',
+    'Favorites:',
+    ...FAVORITES.map((fav) => `- ${fav.title}: ${fav.description}${fav.items.length ? ` (${fav.items.join(', ')})` : ''}`),
+    '',
+    'Aspirations, people:',
+    ...PEOPLE.map((person) => `- ${person.name} (${person.nameAmharic}), ${person.role.toLowerCase()}: ${person.summary} What inspires Tadele: ${person.whyItMatters} ${person.wikipedia}`),
+    '',
+    'Aspirations, technology:',
+    ...TECH_ASPIRATIONS.map((tech) => `- ${tech.title}: ${tech.summary}`),
     '',
     '## Frequently asked questions',
     '',

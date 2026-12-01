@@ -4,6 +4,7 @@ import { POSTS_PER_PAGE, PROJECTS_PER_PAGE } from '@/lib/page-param';
 import { SECTIONS, sectionHref } from '@/lib/sections';
 import { getAboutBackground } from '@/lib/about-background';
 import { PERSON_IMAGE } from '@/lib/profile';
+import { UNIVERSE_IMAGES } from '@/lib/universe';
 
 // Extra list pages (?page=2, ...) so items past the first page are found too.
 function laterPages(path: string, itemCount: number, pageSize: number) {
@@ -26,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: section === 'home' ? 1 : 0.9,
       // Lists the About photos so Google Images finds them.
       ...(section === 'about' && { images: aboutImages }),
+      ...(section === 'universe' && { images: UNIVERSE_IMAGES.map((image) => `${SITE_URL}${image.src}`) }),
     })),
     ...[...laterPages('/projects', projects.length, PROJECTS_PER_PAGE), ...laterPages('/posts', posts.length, POSTS_PER_PAGE)].map((url) => ({
       url,

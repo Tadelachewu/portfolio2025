@@ -5,7 +5,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Menu, X, UserCircle2, Wrench, Lightbulb, Briefcase, GraduationCap, Rss, MessageCircle, LogOut, Download } from 'lucide-react';
+import { Menu, X, UserCircle2, Wrench, Lightbulb, Briefcase, GraduationCap, Rss, Sparkles, MessageCircle, LogOut, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -22,6 +22,7 @@ const navLinks: { section: Section; label: string; icon: React.ElementType }[] =
   { section: 'experience', label: 'Experience', icon: Briefcase },
   { section: 'education', label: 'Education', icon: GraduationCap },
   { section: 'posts', label: 'Posts', icon: Rss },
+  { section: 'universe', label: 'Mindset', icon: Sparkles },
 ];
 
 export default function Header() {

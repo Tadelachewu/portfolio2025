@@ -47,6 +47,7 @@ Sections moved into the `src/app/(site)/` route group:
 | `/experience` | `(site)/experience/page.tsx` | Work Experience |
 | `/education` | `(site)/education/page.tsx` | Education |
 | `/posts` | `(site)/posts/page.tsx` | News & Ideas |
+| `/universe` | `(site)/universe/page.tsx` | My Personal Universe |
 | `/contact` | `(site)/contact/page.tsx` | Get in Touch |
 | `/posts/[slug]` | `posts/[slug]/page.tsx` | Post title |
 
@@ -171,7 +172,7 @@ Rules to keep:
 | HTML content | Open a page and press Ctrl+U (view source) | `<title>`, `<meta name="description">`, `<h1>` and page text present |
 | Google's view | Search Console → URL Inspection → Test live URL → View tested page | Full content and screenshot |
 | Structured data | search.google.com/test/rich-results on `/` and `/about` | Valid Person, Profile page and FAQ |
-| Sitemap | Open `/sitemap.xml` | 18 URLs (8 sections, 3 extra list pages, 7 posts) |
+| Sitemap | Open `/sitemap.xml` | 19 URLs (9 sections, 3 extra list pages, 7 posts) |
 | robots.txt | Open `/robots.txt` | Allows `/`, blocks `/login` and `/api/`, lists the sitemap |
 | llms.txt | Open `/llms.txt` | Plain-text profile, projects and posts |
 | Share preview | linkedin.com/post-inspector | Card with name, title and image |

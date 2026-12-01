@@ -85,7 +85,15 @@ All four use the same `@id` (`PERSON_ID`), so search engines and AI see one pers
 - The About background photo is a real `<img>` in the HTML with alt text, listed in the sitemap and in the About page's structured data. Its description is `ABOUT_BACKGROUND_ALT` in `src/lib/about-background.ts`.
 - `src/app/icon.png` and `src/app/apple-icon.png` are square face crops for the icon in search results.
 
-### 2.8 Hometown and identity
+### 2.8 My Personal Universe (`/universe`)
+
+- Content lives in `src/lib/universe.ts`: favorites (traditional songs, comedy, reading, tech news, exploring tools) and aspirations (Belay Zeleke as hero, Kitaw Ejigu as scientist, aviation with three Ethiopian Airlines Boeing 787 photos).
+- Both tabs are rendered into the HTML (`forceMount`); CSS hides the inactive one, so crawlers read everything.
+- Structured data: a `WebPage` about Tadele that `mentions` both people (linked to Wikipedia with `sameAs`), with every photo as an `ImageObject` with its license and credit. The photos are in the sitemap, and the page is summarized in `/llms.txt`.
+- Photos are from Wikimedia Commons, stored in `public/images/universe/`, and credited under each photo as their licenses require. Kitaw Ejigu has no freely licensed photo, so his card shows initials.
+- To add specific favorites (artists, comedians, books, sites, tools), fill the `items` list of each favorite; they appear as tags on the page and in `/llms.txt`.
+
+### 2.9 Hometown and identity
 
 The hometown (Mertule Mariam, Sar Midir, East Gojjam, Amhara, Ethiopia) is stated in the About text, Quick facts, FAQ, `Person` data and keywords. `src/lib/site.ts` (`HOMETOWN`) is the place to change it.
 
