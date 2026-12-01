@@ -47,7 +47,6 @@ export type TechAspiration = {
 };
 
 const CC_BY_SA_2 = { license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/' };
-const CC_BY_SA_4 = { license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' };
 
 export const FAVORITES: Favorite[] = [
   {
@@ -141,25 +140,11 @@ export const TECH_ASPIRATIONS: TechAspiration[] = [
       'Aircraft like the Boeing 787 Dreamliner bring together software, electronics and engineering at the highest level. Ethiopian Airlines flies them from Addis Ababa to the world.',
     images: [
       {
-        src: '/images/universe/ethiopian-airlines-boeing-787-et-aou-takeoff.jpg',
-        alt: 'Ethiopian Airlines Boeing 787-8 Dreamliner ET-AOU climbing after takeoff from Hong Kong',
-        width: 1280,
-        height: 853,
-        credit: { author: 'Windmemories', ...CC_BY_SA_4, sourceUrl: 'https://commons.wikimedia.org/wiki/File:20231210_Boeing_787-8_of_Ethiopian_Airlines_(ET-AOU)_taking_off_at_HKG.jpg' },
-      },
-      {
         src: '/images/universe/ethiopian-airlines-boeing-787-et-aos.jpg',
         alt: 'Ethiopian Airlines Boeing 787-8 Dreamliner ET-AOS at Addis Ababa Bole International Airport',
         width: 1280,
         height: 853,
         credit: { author: 'Alan Wilson', ...CC_BY_SA_2, sourceUrl: 'https://commons.wikimedia.org/wiki/File:Boeing_787-8_%E2%80%98ET-AOS%E2%80%99_Ethiopian_Airlines_(21685586513).jpg' },
-      },
-      {
-        src: '/images/universe/ethiopian-airlines-boeing-787-et-aoq.jpg',
-        alt: 'Ethiopian Airlines Boeing 787-8 Dreamliner ET-AOQ',
-        width: 1200,
-        height: 800,
-        credit: { author: 'Anna Zvereva', ...CC_BY_SA_2, sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ethiopian_Airlines,_ET-AOQ,_Boeing_787-8_Dreamliner_(16269070208).jpg' },
       },
     ],
   },

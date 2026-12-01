@@ -87,10 +87,10 @@ All four use the same `@id` (`PERSON_ID`), so search engines and AI see one pers
 
 ### 2.8 My Personal Universe (`/universe`)
 
-- Content lives in `src/lib/universe.ts`: favorites (traditional songs, comedy, reading, tech news, exploring tools) and aspirations (Belay Zeleke as hero, Kitaw Ejigu as scientist, aviation with three Ethiopian Airlines Boeing 787 photos).
+- Content lives in `src/lib/universe.ts`: favorites (traditional songs, comedy, reading, tech news, exploring tools) and aspirations (Belay Zeleke as hero, Kitaw Ejigu as scientist, aviation with a photo of an Ethiopian Airlines Boeing 787 at Addis Ababa).
 - Both tabs are rendered into the HTML (`forceMount`); CSS hides the inactive one, so crawlers read everything.
 - Structured data: a `WebPage` about Tadele that `mentions` both people (linked to Wikipedia with `sameAs`), with every photo as an `ImageObject` with its license and credit. The photos are in the sitemap, and the page is summarized in `/llms.txt`.
-- Photos are from Wikimedia Commons, stored in `public/images/universe/`, and credited under each photo as their licenses require. Kitaw Ejigu has no freely licensed photo, so his card shows initials.
+- Photos are stored in `public/images/universe/`. The Belay Zeleke and airplane photos are from Wikimedia Commons and credited under each photo as their licenses require. The Kitaw Ejigu photo was added by Tadele and has no credit line.
 - To add specific favorites (artists, comedians, books, sites, tools), fill the `items` list of each favorite; they appear as tags on the page and in `/llms.txt`.
 
 ### 2.9 Hometown and identity

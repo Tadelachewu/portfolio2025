@@ -177,7 +177,8 @@ export default function UniverseSection() {
                 <article key={tech.id} className="rounded-xl border bg-card p-6 shadow-sm">
                   <h3 className="text-xl font-semibold">{tech.title}</h3>
                   <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">{tech.summary}</p>
-                  <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+                  {/* A single photo is shown wide; several photos form a grid. */}
+                  <div className={tech.images.length > 1 ? 'mt-6 grid grid-cols-1 gap-5 md:grid-cols-3' : 'mt-6 max-w-3xl'}>
                     {tech.images.map((image) => (
                       <figure key={image.src} className="overflow-hidden rounded-lg border bg-muted/40">
                         <Image
@@ -185,7 +186,7 @@ export default function UniverseSection() {
                           alt={image.alt}
                           width={image.width}
                           height={image.height}
-                          sizes="(min-width: 768px) 33vw, 100vw"
+                          sizes={tech.images.length > 1 ? '(min-width: 768px) 33vw, 100vw' : '(min-width: 768px) 768px, 100vw'}
                           className="aspect-[3/2] h-auto w-full object-cover"
                         />
                         <figcaption className="space-y-1 p-3">

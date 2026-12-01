@@ -51,8 +51,10 @@ export const FAQS: { question: string; answer: string }[] = [
   {
     question: 'What technologies does Tadele Mesfin use?',
     answer:
-      'Tadele Mesfin works with Next.js, React, TypeScript and Flutter on the frontend; Node.js, Express, NestJS, Flask, Django and FastAPI on the backend; ' +
-      'SQL Server, PostgreSQL, MySQL, MongoDB and Oracle for data; and Docker, Git, Firebase, Playwright, Telegram bots, AI and the Model Context Protocol (MCP).',
+      'Tadele Mesfin works with Next.js, React, TypeScript and Flutter on the frontend, including SEO and GEO (generative engine optimization); Node.js, Express, NestJS, Flask, Django and FastAPI on the backend; ' +
+      'SQL Server, PostgreSQL, MySQL, MongoDB and Oracle for data; Python, RAG, vector databases, LangChain, AI API integration, chatbot development ' +
+      'and the Model Context Protocol (MCP) for AI; Docker, CI/CD, Git, GitLab, HashiCorp Vault, Linux and Nginx for DevOps; ' +
+      'and Firebase, IIS, Google Forms, Google Apps Script, Playwright and Telegram bots.',
   },
   {
     question: 'What projects has Tadele Mesfin built?',

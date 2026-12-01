@@ -1,13 +1,15 @@
 
-import { CodeXml, Smartphone, Server, ServerCog, Database, Flame, Container, GitBranch, Briefcase, GraduationCap, Building, Star, Award, Bot, MousePointerClick, AppWindow } from 'lucide-react';
+import { CodeXml, Smartphone, Server, ServerCog, Database, Flame, Container, GitBranch, Briefcase, GraduationCap, Building, Star, Award, Bot, MousePointerClick, AppWindow, Workflow, GitMerge, KeyRound, Terminal, Network, Search, Sparkles, ClipboardList, FileCode, FileSearch, Plug, MessagesSquare, Link2 } from 'lucide-react';
 
 export const aboutMe = "I am from Mertule Mariam in Sar Midir, Ethiopia. Passionate developer aiming to become a Computer Scientist specializing in Cybersecurity, AI, and Full-Stack Development. With a strong foundation in modern web technologies and a drive for continuous learning, I am dedicated to building efficient, scalable, and secure applications. I thrive in collaborative environments and am always eager to take on new challenges that push the boundaries of technology.";
 
 export const skills = [
-  { category: "Frontend", items: ["React", "React Native", "Flutter", "Qwik.js", "Next.js", "Streamlit", "TypeScript"] },
+  { category: "Frontend", items: ["React", "React Native", "Flutter", "Qwik.js", "Next.js", "Streamlit", "TypeScript", "SEO", "GEO"] },
   { category: "Backend", items: ["Node.js", "Express", "NestJS", "Flask", "Django", "FastAPI"] },
   { category: "Database", items: ["MongoDB", "SQL Server", "PostgreSQL", "MySQL", "Oracle"] },
-  { category: "Other", items: ["Firebase", "Docker", "Git", "Python", "AI", "Telegram Bot", "Playwright", "MCP", "AI-Powered Development"] }
+  { category: "AI", items: ["Python", "RAG", "Vector Databases", "LangChain", "AI API Integration", "Chatbot Development", "MCP", "AI-Powered Development"] },
+  { category: "DevOps", items: ["Docker", "CI/CD", "Git", "GitLab", "HashiCorp Vault", "Linux", "Nginx"] },
+  { category: "Other", items: ["Firebase", "Telegram Bot", "Playwright", "IIS", "Google Forms", "Google Apps Script"] }
 ];
 
 export const projects = [
@@ -618,6 +620,11 @@ export const skillIcons: { [key: string]: React.ElementType } = {
   "Firebase": Flame,
   "Docker": Container,
   "Git": GitBranch,
+  "CI/CD": Workflow,
+  "GitLab": GitMerge,
+  "HashiCorp Vault": KeyRound,
+  "Linux": Terminal,
+  "Nginx": Network,
   "Python": CodeXml,
   "AI": Bot,
   "Telegram Bot": Bot,
@@ -629,7 +636,17 @@ export const skillIcons: { [key: string]: React.ElementType } = {
   "FastAPI": ServerCog,
   "MySQL": Database,
   "Oracle": Database,
-  "TypeScript": CodeXml
+  "TypeScript": CodeXml,
+  "SEO": Search,
+  "GEO": Sparkles,
+  "IIS": Server,
+  "Google Forms": ClipboardList,
+  "Google Apps Script": FileCode,
+  "RAG": FileSearch,
+  "Vector Databases": Database,
+  "LangChain": Link2,
+  "AI API Integration": Plug,
+  "Chatbot Development": MessagesSquare
 };
 
 export const educationIcons = {
