@@ -117,7 +117,7 @@ export const PEOPLE: Inspiration[] = [
   {
     id: 'kitaw-ejigu',
     name: 'Kitaw Ejigu',
-    nameAmharic: 'ኪታው እጅጉ',
+    nameAmharic: 'ቅጣው እጅጉ',
     role: 'Scientist',
     summary:
       'Kitaw Ejigu (1948–2006) was an Ethiopian-American aerospace engineer from Bonga, Kaffa, who worked on spacecraft and satellite systems engineering for NASA. He is often called Ethiopia’s first aerospace scientist.',

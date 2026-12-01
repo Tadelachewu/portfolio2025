@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: 'My Personal Universe',
   description:
     'Tadele Mesfin’s favorites (Ethiopian traditional songs, comedy, reading, tech news and new tools) and aspirations: the hero Belay Zeleke, the scientist Kitaw Ejigu, and aviation.',
-  keywords: ['Tadele Mesfin', 'Belay Zeleke', 'በላይ ዘለቀ', 'Kitaw Ejigu', 'ኪታው እጅጉ', 'Ethiopian traditional music', 'Ethiopian Airlines Boeing 787', 'aviation'],
+  keywords: ['Tadele Mesfin', 'Belay Zeleke', 'በላይ ዘለቀ', 'Kitaw Ejigu', 'ቅጣው እጅጉ', 'Ethiopian traditional music', 'Ethiopian Airlines Boeing 787', 'aviation'],
   alternates: { canonical: '/universe' },
 };
 
