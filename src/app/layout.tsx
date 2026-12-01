@@ -5,7 +5,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import DynamicFavicon from '@/components/dynamic-favicon';
 import { AuthProvider } from '@/hooks/use-auth';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, SOCIAL_LINKS } from '@/lib/site';
+import { HOMETOWN, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, SOCIAL_LINKS } from '@/lib/site';
 import type { Metadata } from 'next';
 
 const profilePicUrl = PlaceHolderImages.find(p => p.id === 'profile-picture')?.imageUrl || '/favicon.ico';
@@ -22,6 +22,8 @@ export const metadata: Metadata = {
   creator: 'Tadele Mesfin Belay',
   keywords: [
     'Tadele Mesfin', 'Tadele Mesfin Belay', 'Software Engineer', 'Full-Stack Developer', 'Ethiopia',
+    'Mertule Mariam', 'Mertule Maryam', 'Sar Midir', 'East Gojjam', 'Amhara',
+    'Software Engineer from Mertule Mariam', 'Software Engineer from Sar Midir',
     'Next.js', 'Flutter', 'AI', 'MCP', 'Telegram Bot', 'NIB Bank', 'Portfolio',
   ],
   alternates: { canonical: '/' },
@@ -57,6 +59,17 @@ const personJsonLd = {
   description: SITE_DESCRIPTION,
   worksFor: { '@type': 'Organization', name: 'NIB International Bank' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Bahir Dar University' },
+  homeLocation: {
+    '@type': 'Place',
+    name: `${HOMETOWN.town}, ${HOMETOWN.district}, ${HOMETOWN.country}`,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: HOMETOWN.town,
+      addressRegion: `${HOMETOWN.district}, ${HOMETOWN.zone}, ${HOMETOWN.region}`,
+      addressCountry: 'ET',
+    },
+  },
+  nationality: { '@type': 'Country', name: HOMETOWN.country },
   knowsAbout: ['Full-Stack Development', 'Next.js', 'Flutter', 'Artificial Intelligence', 'Model Context Protocol', 'Cybersecurity'],
   sameAs: SOCIAL_LINKS,
 };
