@@ -67,6 +67,9 @@ Sections moved into the `src/app/(site)/` route group:
 | `posts/[slug]/page.tsx` | `generateMetadata` per post: title, description, tags as keywords, canonical URL, article Open Graph data and image |
 | `src/app/login/layout.tsx` | `noindex, nofollow` for the admin login |
 | `src/app/opengraph-image.tsx` | Generated 1200×630 share card for LinkedIn, Telegram, WhatsApp and X |
+| `src/app/icon.png`, `src/app/apple-icon.png` | Square face crops of the profile photo (192×192 and 180×180) for the icon in Google results and on phone home screens. `favicon.ico` is kept. |
+| `public/images/tadele-mesfin-belay.jpg` | Copy of the profile photo with a descriptive name (`PERSON_IMAGE` in `src/lib/profile.ts`), used as the `Person` image, the About page's main image and in the sitemap. The photo shown on the page and the admin upload are unchanged. |
+| `src/lib/about-background.ts` | The About background (`public/storage/tade-bg.jpg`) is chosen on the server and rendered as a real `<img>` with alt text (`ABOUT_BACKGROUND_ALT`), optimized to WebP, listed in the sitemap and in the About page's structured data. |
 
 ### 2.4 Crawlable pagination
 

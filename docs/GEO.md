@@ -79,7 +79,13 @@ All four use the same `@id` (`PERSON_ID`), so search engines and AI see one pers
 - Naming them keeps the site open to them even if the default rule changes later.
 - A crawler that matches a named group ignores the `*` group, so both groups repeat the same blocks: `/login` and `/api/`.
 
-### 2.7 Hometown and identity
+### 2.7 Photos
+
+- The `Person` data and the About page's `primaryImageOfPage` use `public/images/tadele-mesfin-belay.jpg`, a copy of the profile photo with a descriptive name, captioned "Tadele Mesfin Belay, software engineer from Ethiopia".
+- The About background photo is a real `<img>` in the HTML with alt text, listed in the sitemap and in the About page's structured data. Its description is `ABOUT_BACKGROUND_ALT` in `src/lib/about-background.ts`.
+- `src/app/icon.png` and `src/app/apple-icon.png` are square face crops for the icon in search results.
+
+### 2.8 Hometown and identity
 
 The hometown (Mertule Mariam, Sar Midir, East Gojjam, Amhara, Ethiopia) is stated in the About text, Quick facts, FAQ, `Person` data and keywords. `src/lib/site.ts` (`HOMETOWN`) is the place to change it.
 

@@ -4,12 +4,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from '@/components/theme-provider';
 import DynamicFavicon from '@/components/dynamic-favicon';
 import { AuthProvider } from '@/hooks/use-auth';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { HOMETOWN, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, SOCIAL_LINKS } from '@/lib/site';
-import { PERSON_ID } from '@/lib/profile';
+import { PERSON_ID, PERSON_IMAGE } from '@/lib/profile';
 import type { Metadata } from 'next';
-
-const profilePicUrl = PlaceHolderImages.find(p => p.id === 'profile-picture')?.imageUrl || '/favicon.ico';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -41,11 +38,8 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
-  icons: {
-    icon: [{ url: profilePicUrl, sizes: 'any' }],
-    shortcut: [profilePicUrl],
-    apple: [{ url: profilePicUrl }],
-  },
+  // Icons come from files in src/app: favicon.ico, icon.png (square face crop for Google results)
+  // and apple-icon.png (phone home screen). DynamicFavicon still swaps in an uploaded photo in the browser.
 };
 
 // Tells search engines who this site is about, so they can link it to the social profiles below.
@@ -57,7 +51,7 @@ const personJsonLd = {
   alternateName: 'Tadele Mesfin',
   jobTitle: 'Software Engineer',
   url: SITE_URL,
-  image: new URL(profilePicUrl, SITE_URL).toString(),
+  image: new URL(PERSON_IMAGE, SITE_URL).toString(),
   description: SITE_DESCRIPTION,
   worksFor: { '@type': 'Organization', name: 'NIB International Bank' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Bahir Dar University' },

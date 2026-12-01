@@ -7,6 +7,10 @@ import { SITE_URL } from '@/lib/site';
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 
+// Copy of the profile photo with a descriptive file name, used in structured data and the sitemap
+// so search engines and AI tie the face to the name. The photo shown on the page is unchanged.
+export const PERSON_IMAGE = '/images/tadele-mesfin-belay.jpg';
+
 export const PROFILE_SUMMARY =
   'Tadele Mesfin Belay is a software engineer at NIB Bank in Ethiopia, originally from Mertule Mariam in Sar Midir, Ethiopia. ' +
   'Tadele holds a BSc in Computer Science from Bahir Dar University and builds full-stack web apps with Next.js and NestJS, ' +

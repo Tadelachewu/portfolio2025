@@ -12,13 +12,16 @@ import { EditImageForm } from '@/components/forms/edit-image-form';
 import { useAuth } from '@/hooks/use-auth';
 import SectionHeader from '@/components/section-header';
 import AboutProfile from '@/components/about-profile';
+import type { AboutBackground } from '@/lib/about-background';
 
 type AboutSectionProps = {
   aboutMe: string;
   setAboutMe: React.Dispatch<React.SetStateAction<string>>;
+  // Section background photo, chosen on the server (see lib/about-background.ts).
+  background?: AboutBackground | null;
 };
 
-export default function AboutSection({ aboutMe, setAboutMe }: AboutSectionProps) {
+export default function AboutSection({ aboutMe, setAboutMe, background }: AboutSectionProps) {
   const [images, setImages] = useState(PlaceHolderImages);
   const profilePic = images.find(p => p.id === 'profile-picture');
   const [imageSrc, setImageSrc] = useState<string | null>(profilePic?.imageUrl || null);
@@ -66,34 +69,18 @@ export default function AboutSection({ aboutMe, setAboutMe }: AboutSectionProps)
     checkAndSetImage(profilePic);
   }, [profilePic]);
 
-  // Optional section background from public/storage: tade-bg.jpg, falling back to tade-bg.png.
-  const [backgroundSrc, setBackgroundSrc] = useState<string | null>(null);
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      for (const candidate of ['/storage/tade-bg.jpg', '/storage/tade-bg.png']) {
-        try {
-          const res = await fetch(candidate, { method: 'HEAD' });
-          if (res.ok && (res.headers.get('content-type') || '').startsWith('image')) {
-            if (mounted) setBackgroundSrc(candidate);
-            return;
-          }
-        } catch {
-          // try the next candidate
-        }
-      }
-    })();
-    return () => { mounted = false; };
-  }, []);
-
   return (
     <section id="about" className="relative isolate flex-1 overflow-hidden py-16 md:py-24 bg-secondary">
-      {backgroundSrc && (
+      {background && (
         <>
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-20 bg-cover bg-[center_20%] bg-no-repeat"
-            style={{ backgroundImage: `url('${backgroundSrc}')` }}
+          {/* A real <img> with alt text (not a CSS background), so search engines and AI can index it.
+              next/image resizes it and serves WebP. */}
+          <Image
+            src={background.src}
+            alt={background.alt}
+            fill
+            sizes="100vw"
+            className="-z-20 object-cover object-[center_20%]"
           />
           {/* Keeps the heading and summary readable over any photo, in both themes. */}
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-background/85 via-background/75 to-background/90" />

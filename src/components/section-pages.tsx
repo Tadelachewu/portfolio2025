@@ -7,15 +7,16 @@ import ExperienceSection from '@/components/experience-section';
 import EducationSection from '@/components/education-section';
 import PostSection from '@/components/post-section';
 import { usePortfolio } from '@/components/portfolio-provider';
+import type { AboutBackground } from '@/lib/about-background';
 
 // Connects each section to the shared, admin-editable portfolio content.
 
-export function AboutPage() {
+export function AboutPage({ background }: { background?: AboutBackground | null }) {
   const [aboutMe, setAboutMe] = usePortfolio().aboutMe;
   return (
     // Stretches to fill <main> so the About background covers the whole content area.
     <div className="w-full flex-1 flex flex-col">
-      <AboutSection aboutMe={aboutMe} setAboutMe={setAboutMe} />
+      <AboutSection aboutMe={aboutMe} setAboutMe={setAboutMe} background={background} />
     </div>
   );
 }
