@@ -188,7 +188,7 @@ Assistants answering from training data alone (without search) learn about the s
 
 ## 7. Open items
 
-- **Current city and availability:** adding "based in …" and "open to job offers" to `QUICK_FACTS` and the FAQ would help assistants answer hiring and location questions.
+- **Availability:** adding "open to job offers" (or not) to `QUICK_FACTS` and the FAQ would help assistants answer hiring questions. The current city (Addis Ababa) is already set in `CURRENT_CITY` in `src/lib/site.ts`.
 - **Matching bios:** copy `PROFILE_SUMMARY` into LinkedIn, GitHub and YouTube.
 - **Analytics:** add Vercel Web Analytics to see AI referrals.
 - **Post dates:** all posts are dated 2026-10-25; real dates make posts more trustworthy as sources.

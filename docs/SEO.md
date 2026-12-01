@@ -118,7 +118,7 @@ Keywords are placed in page titles, headings, descriptions and body text. The `k
 | Name (primary) | Tadele Mesfin, Tadele Mesfin Belay |
 | Name in Amharic | ታደለ መስፍን በላይ, ታደለ መስፍን (`NAME_AMHARIC` and `NAME_AMHARIC_SHORT` in `src/lib/site.ts`; shown on the home page, About Quick facts and FAQ, and in metadata, `Person` data and `/llms.txt`) |
 | Role | Software Engineer, Full-Stack Developer, AI Software Engineer |
-| Location | Ethiopia, Mertule Mariam (Mertule Maryam), Sar Midir, East Gojjam, Amhara |
+| Location | Addis Ababa (current city), Ethiopia, Mertule Mariam (Mertule Maryam), Sar Midir, East Gojjam, Amhara |
 | Technologies | Next.js, React, Flutter, Node.js, NestJS, Python, FastAPI, SQL Server, PostgreSQL, Docker, TypeScript, AI, MCP, RAG, Telegram Bot |
 | Employer and education | NIB Bank, ET Inclusive Finance Technology, Bahir Dar University, BSc Computer Science, Agile ACP |
 | Projects | AI Scientific Calculator, CV for Ethiopians, CV maker, RAG chatbot, Telegram bots, Flutter portfolio app |
@@ -214,7 +214,7 @@ See [GEO.md, section 6](GEO.md#6-measuring-results): the baseline questions to a
 ## 8. Open items
 
 - **Post dates:** all posts are dated 2026-10-25. Replace them with the real publish dates.
-- **Current city and availability:** not stated on the site. Adding them (for example "based in Addis Ababa", "open to job offers") to `src/lib/profile.ts` would help location and hiring searches.
+- **Availability:** not stated on the site. Adding "open to job offers" (or not) to `src/lib/profile.ts` would help hiring searches. The current city, Addis Ababa, is set in `CURRENT_CITY` in `src/lib/site.ts`.
 - **Analytics:** add Vercel Web Analytics to see visitors and AI referrals.
 - **IndexNow (optional):** notifies Bing immediately when pages change.
 - **Custom domain (optional, about $10–15 per year):** for example `tadelemesfin.com`.

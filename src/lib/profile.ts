@@ -1,5 +1,5 @@
 import { contactInfo } from '@/app/portfolio-data';
-import { NAME_AMHARIC, SITE_URL } from '@/lib/site';
+import { CURRENT_CITY, NAME_AMHARIC, SITE_URL } from '@/lib/site';
 
 // Single source for the facts AI assistants and search engines quote about Tadele.
 // The About page, its structured data and /llms.txt all read from here, so they never disagree.
@@ -12,7 +12,7 @@ export const PERSON_ID = `${SITE_URL}/#person`;
 export const PERSON_IMAGE = '/images/tadele-mesfin-belay.jpg';
 
 export const PROFILE_SUMMARY =
-  `Tadele Mesfin Belay (Amharic: ${NAME_AMHARIC}) is a software engineer at NIB Bank in Ethiopia, originally from Mertule Mariam in Sar Midir, Ethiopia. ` +
+  `Tadele Mesfin Belay (Amharic: ${NAME_AMHARIC}) is a software engineer at NIB Bank, based in ${CURRENT_CITY.city}, ${CURRENT_CITY.country}, and originally from Mertule Mariam in Sar Midir. ` +
   'Tadele holds a BSc in Computer Science from Bahir Dar University and builds full-stack web apps with Next.js and NestJS, ' +
   'mobile apps with Flutter, and AI tools that use the Model Context Protocol (MCP).';
 
@@ -21,6 +21,7 @@ export const QUICK_FACTS: { label: string; value: string; lang?: string }[] = [
   { label: 'Full name', value: 'Tadele Mesfin Belay' },
   { label: 'Name in Amharic', value: NAME_AMHARIC, lang: 'am' },
   { label: 'Role', value: 'Junior Software Engineer, NIB Bank (Technical Program Department), since 2025' },
+  { label: 'Lives in', value: `${CURRENT_CITY.city}, ${CURRENT_CITY.country}` },
   { label: 'Hometown', value: 'Mertule Mariam, Sar Midir, Ethiopia' },
   { label: 'Education', value: 'BSc in Computer Science, Bahir Dar University (2023), CGPA 3.78' },
   { label: 'Focus', value: 'Full-stack web development, Flutter mobile apps, AI tool calling with MCP, Telegram bots' },
@@ -40,6 +41,10 @@ export const FAQS: { question: string; answer: string }[] = [
   {
     question: 'Where is Tadele Mesfin from?',
     answer: 'Tadele Mesfin is from Mertule Mariam, a town in the Sar Midir district of Ethiopia.',
+  },
+  {
+    question: 'Where does Tadele Mesfin live?',
+    answer: `Tadele Mesfin lives in ${CURRENT_CITY.city}, ${CURRENT_CITY.country}, and is originally from Mertule Mariam in Sar Midir.`,
   },
   {
     question: 'Where does Tadele Mesfin work?',

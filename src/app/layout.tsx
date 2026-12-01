@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from '@/components/theme-provider';
 import DynamicFavicon from '@/components/dynamic-favicon';
 import { AuthProvider } from '@/hooks/use-auth';
-import { HOMETOWN, NAME_AMHARIC, NAME_AMHARIC_SHORT, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, SOCIAL_LINKS } from '@/lib/site';
+import { CURRENT_CITY, HOMETOWN, NAME_AMHARIC, NAME_AMHARIC_SHORT, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, SOCIAL_LINKS } from '@/lib/site';
 import { PERSON_ID, PERSON_IMAGE } from '@/lib/profile';
 import type { Metadata } from 'next';
 
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     'Tadele Mesfin', 'Tadele Mesfin Belay', NAME_AMHARIC, NAME_AMHARIC_SHORT, 'Software Engineer', 'Full-Stack Developer', 'Ethiopia',
     'Mertule Mariam', 'Mertule Maryam', 'Sar Midir', 'East Gojjam', 'Amhara',
     'Software Engineer from Mertule Mariam', 'Software Engineer from Sar Midir',
+    CURRENT_CITY.city, `Software Engineer in ${CURRENT_CITY.city}`, `Full-Stack Developer in ${CURRENT_CITY.city}`,
     'Next.js', 'Flutter', 'AI', 'MCP', 'Telegram Bot', 'NIB Bank', 'Portfolio',
   ],
   alternates: { canonical: '/' },
@@ -55,16 +56,29 @@ const personJsonLd = {
   description: SITE_DESCRIPTION,
   worksFor: { '@type': 'Organization', name: 'NIB International Bank' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Bahir Dar University' },
-  homeLocation: {
-    '@type': 'Place',
-    name: `${HOMETOWN.town}, ${HOMETOWN.district}, ${HOMETOWN.country}`,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: HOMETOWN.town,
-      addressRegion: `${HOMETOWN.district}, ${HOMETOWN.zone}, ${HOMETOWN.region}`,
-      addressCountry: 'ET',
-    },
+  // City only, on purpose: this is public.
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: CURRENT_CITY.city,
+    addressCountry: 'ET',
   },
+  homeLocation: [
+    {
+      '@type': 'Place',
+      name: `${CURRENT_CITY.city}, ${CURRENT_CITY.country} (current home)`,
+      address: { '@type': 'PostalAddress', addressLocality: CURRENT_CITY.city, addressCountry: 'ET' },
+    },
+    {
+      '@type': 'Place',
+      name: `${HOMETOWN.town}, ${HOMETOWN.district}, ${HOMETOWN.country} (hometown)`,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: HOMETOWN.town,
+        addressRegion: `${HOMETOWN.district}, ${HOMETOWN.zone}, ${HOMETOWN.region}`,
+        addressCountry: 'ET',
+      },
+    },
+  ],
   nationality: { '@type': 'Country', name: HOMETOWN.country },
   knowsAbout: ['Full-Stack Development', 'Next.js', 'Flutter', 'Artificial Intelligence', 'Model Context Protocol', 'Cybersecurity'],
   sameAs: SOCIAL_LINKS,

@@ -12,6 +12,9 @@ export const SITE_TITLE = 'Tadele Mesfin | Full-Stack & AI Software Engineer';
 export const SITE_DESCRIPTION =
   'Tadele Mesfin Belay (ታደለ መስፍን በላይ) is a software engineer at NIB Bank building Next.js web apps, Flutter mobile apps and AI tools with MCP. Projects, experience and articles.';
 
+// Where Tadele lives now (city only; never add a street or neighborhood, this is public).
+export const CURRENT_CITY = { city: 'Addis Ababa', country: 'Ethiopia' };
+
 // Hometown, used in structured data and keywords.
 export const HOMETOWN = {
   town: 'Mertule Mariam',
