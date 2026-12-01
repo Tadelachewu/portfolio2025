@@ -11,6 +11,7 @@ import { EditAboutForm } from '@/components/forms/edit-about-form';
 import { EditImageForm } from '@/components/forms/edit-image-form';
 import { useAuth } from '@/hooks/use-auth';
 import SectionHeader from '@/components/section-header';
+import AboutProfile from '@/components/about-profile';
 
 type AboutSectionProps = {
   aboutMe: string;
@@ -172,6 +173,7 @@ export default function AboutSection({ aboutMe, setAboutMe }: AboutSectionProps)
             </p>
           </div>
         </div>
+        <AboutProfile />
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { posts } from '@/app/portfolio-data';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
+import { PERSON_ID } from '@/lib/profile';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Calendar, ExternalLink } from 'lucide-react';
@@ -70,7 +71,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     image: post.imageUrl ? new URL(post.imageUrl, SITE_URL).toString() : undefined,
     url: `${SITE_URL}/posts/${post.slug}`,
     mainEntityOfPage: `${SITE_URL}/posts/${post.slug}`,
-    author: { '@type': 'Person', name: 'Tadele Mesfin Belay', url: SITE_URL },
+    author: { '@type': 'Person', '@id': PERSON_ID, name: 'Tadele Mesfin Belay', url: SITE_URL },
   };
 
   return (

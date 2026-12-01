@@ -6,6 +6,7 @@ import DynamicFavicon from '@/components/dynamic-favicon';
 import { AuthProvider } from '@/hooks/use-auth';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { HOMETOWN, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, SOCIAL_LINKS } from '@/lib/site';
+import { PERSON_ID } from '@/lib/profile';
 import type { Metadata } from 'next';
 
 const profilePicUrl = PlaceHolderImages.find(p => p.id === 'profile-picture')?.imageUrl || '/favicon.ico';
@@ -51,6 +52,7 @@ export const metadata: Metadata = {
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': PERSON_ID,
   name: 'Tadele Mesfin Belay',
   alternateName: 'Tadele Mesfin',
   jobTitle: 'Software Engineer',

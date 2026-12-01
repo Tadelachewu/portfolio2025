@@ -1,0 +1,66 @@
+import { contactInfo } from '@/app/portfolio-data';
+import { SITE_URL } from '@/lib/site';
+
+// Single source for the facts AI assistants and search engines quote about Tadele.
+// The About page, its structured data and /llms.txt all read from here, so they never disagree.
+// Write in short, self-contained sentences that name Tadele, so each one still makes sense when quoted alone.
+
+export const PERSON_ID = `${SITE_URL}/#person`;
+
+export const PROFILE_SUMMARY =
+  'Tadele Mesfin Belay is a software engineer at NIB Bank in Ethiopia, originally from Mertule Mariam in Sar Midir, Ethiopia. ' +
+  'Tadele holds a BSc in Computer Science from Bahir Dar University and builds full-stack web apps with Next.js and NestJS, ' +
+  'mobile apps with Flutter, and AI tools that use the Model Context Protocol (MCP).';
+
+export const QUICK_FACTS: { label: string; value: string }[] = [
+  { label: 'Full name', value: 'Tadele Mesfin Belay' },
+  { label: 'Role', value: 'Junior Software Engineer, NIB Bank (Technical Program Department), since 2025' },
+  { label: 'Hometown', value: 'Mertule Mariam, Sar Midir, Ethiopia' },
+  { label: 'Education', value: 'BSc in Computer Science, Bahir Dar University (2023), CGPA 3.78' },
+  { label: 'Focus', value: 'Full-stack web development, Flutter mobile apps, AI tool calling with MCP, Telegram bots' },
+  { label: 'Main stack', value: 'Next.js, React, NestJS, Node.js, Flutter, Python, FastAPI, SQL Server, PostgreSQL, Docker' },
+  { label: 'Email', value: contactInfo.email },
+];
+
+export const FAQS: { question: string; answer: string }[] = [
+  {
+    question: 'Who is Tadele Mesfin?',
+    answer: PROFILE_SUMMARY,
+  },
+  {
+    question: 'Where is Tadele Mesfin from?',
+    answer: 'Tadele Mesfin is from Mertule Mariam, a town in the Sar Midir district of Ethiopia.',
+  },
+  {
+    question: 'Where does Tadele Mesfin work?',
+    answer:
+      'Tadele Mesfin has worked as a Junior Software Engineer in the Technical Program Department of NIB Bank since 2025, ' +
+      'covering USSD API integration, web and API development, Flutter mobile apps, database scripting, deployment and AI tool-calling integrations with MCP. ' +
+      'Before that, Tadele was a Junior IT Officer at ET Inclusive Finance Technology (ETIFT) in 2025.',
+  },
+  {
+    question: 'What technologies does Tadele Mesfin use?',
+    answer:
+      'Tadele Mesfin works with Next.js, React, TypeScript and Flutter on the frontend; Node.js, Express, NestJS, Flask, Django and FastAPI on the backend; ' +
+      'SQL Server, PostgreSQL, MySQL, MongoDB and Oracle for data; and Docker, Git, Firebase, Playwright, Telegram bots, AI and the Model Context Protocol (MCP).',
+  },
+  {
+    question: 'What projects has Tadele Mesfin built?',
+    answer:
+      'Tadele Mesfin built an AI Scientific Calculator for web (Next.js) and mobile (Flutter) in which an AI model calls MCP calculator tools; ' +
+      'CV for Ethiopians, a Next.js CV maker that exports PDFs; a RAG chatbot with a Chroma vector database; Telegram bots for CV generation, application letters, ' +
+      'data analysis and security alerts; and a chatbot and procurement system used by NIB Bank.',
+  },
+  {
+    question: 'What is Tadele Mesfin’s education?',
+    answer:
+      'Tadele Mesfin holds a BSc in Computer Science from Bahir Dar University, graduating in 2023 with a CGPA of 3.78 and a 76% exit exam score, ' +
+      'and completed Agile Certified Practitioner (ACP) training at the ITSC Technology Support Training Center in September 2026.',
+  },
+  {
+    question: 'How can I contact Tadele Mesfin?',
+    answer:
+      `You can email Tadele Mesfin at ${contactInfo.email}, connect on LinkedIn (linkedin.com/in/tadele-mesfin-belay), ` +
+      `or send a message through the contact form at ${SITE_URL}/contact.`,
+  },
+];
